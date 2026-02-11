@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .prediction {
+            font-size: 4rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .description {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .error {
+            color: #ef4444;
+            margin: 1rem 0;
+        }
+
+        a {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        a:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        {% if error %}
+        <h1>⚠️ Error</h1>
+        <p class="error">{{ error }}</p>
+        {% else %}
+        <h1>Prediction Result</h1>
+        <div class="prediction" style="color: {{ risk_color }}">{{ prediction }}%</div>
+        <div class="risk-badge"
+            style="background: {{ risk_color }}20; color: {{ risk_color }}; border: 1px solid {{ risk_color }}40;">
+            {{ risk_level }} Risk
+        </div>
+        <p class="description">
+            Based on the health metrics provided, the ANN model predicts a
+            <strong>{{ prediction }}%</strong> probability of diabetes.
+            {% if risk_level == 'Low' %}
+            Your risk factors appear to be within normal ranges.
+            {% elif risk_level == 'Moderate' %}
+            Consider consulting a healthcare provider for further evaluation.
+            {% else %}
+            It is strongly recommended to consult a healthcare professional.
+            {% endif %}
+        </p>
+        {% endif %}
+        <a href="/">← Assess Again</a>
+    </div>
+</body>
+
+</html>
